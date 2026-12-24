@@ -2,7 +2,7 @@ name: Package exe with PyInstaller - Windows
 
 on:
   push:
-    branches: [ main, dev ]
+    branches: ['codex/s19-**']
 
 jobs:
   build:
@@ -11,6 +11,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+    - name: Preserve pkg_resources
+      run: printf '\nsetuptools<81\n' >> pyinstaller/requirements.txt
     - name: PyInstaller Windows
       uses: JackMcKew/pyinstaller-action-windows@main
       with:
